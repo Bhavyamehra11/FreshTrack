@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>FreshTrack - Expiry Tracker</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="app">
+
+    <header>
+        <div class="brand">
+            <div class="logo">F</div>
+            <div>
+                <h1>FreshTrack</h1>
+                <p>Your smart expiry tracker</p>
+            </div>
+        </div>
+        <div class="profile">My Pantry</div>
+    </header>
+
+    <section class="hero">
+        <div>
+            <h2>Waste less</h2>
+            <p>Keep track of expiry dates, by scanning the barcode.</p>
+        </div>
+        <button class="scan">Scan Barcode</button>
+    </section>
+
+    <section class="stats">
+
+        <div class="stat">
+            <div class="label">TOTAL PRODUCTS</div>
+            <div class="number">0</div>
+            <div class="note">Items tracked</div>
+        </div>
+
+        <div class="stat">
+            <div class="label">EXPIRING SOON</div>
+            <div class="number orange">0</div>
+            <div class="note">Within 7 days</div>
+        </div>
+
+        <div class="stat">
+            <div class="label">EXPIRED</div>
+            <div class="number red">0</div>
+            <div class="note">Needs attention</div>
+        </div>
+
+        <div class="stat">
+            <div class="label">FRESH</div>
+            <div class="number green">0</div>
+            <div class="note">All looking good</div>
+        </div>
+
+    </section>
+
+    <section class="content">
+
+        <div class="panel">
+
+            <div class="panelhead">
+                <h3>Your Products</h3>
+                <small>0 items</small>
+            </div>
+
+            <input class="search" id="search" placeholder="Search your products...">
+
+            <div id="products"></div>
+
+        </div>
+
+        <div class="panel">
+
+            <div class="panelhead">
+                <h3>Add a Product</h3>
+                <small>Quick entry</small>
+            </div>
+
+            <div class="barcodebox">
+
+                <div class="barcodeicon">▥</div>
+
+                <p>Scan Product Barcode</p>
+
+                <p>Scan the barcode to identify and add your product.</p>
+
+                <button class="secondary">Open Scanner</button>
+
+            </div>
+
+            <div class="form">
+
+                <label>
+                    Product Name
+                    <input class="field" id="name" type="text" placeholder="Enter product name">
+                </label>
+
+                <label>
+                    Barcode Number
+                    <input class="field" id="barcode" type="text" placeholder="Enter barcode number">
+                </label>
+
+                <div class="two">
+
+                    <label>
+                        Expiry Date
+                        <input class="field" id="expiry" type="date">
+                    </label>
+
+                    <label>
+                        Quantity
+                        <input class="field" id="quantity" type="number" value="1" min="1">
+                    </label>
+
+                </div>
+
+                <button class="primary" id="add">Add Product</button>
+
+                <button class="secondary" id="clear">Clear Form</button>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <footer>
+        FreshTrack - Simple Product Expiry Management
+    </footer>
+
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
+
+
+
+/Users/bhavyamehra/Documents/Python projects/Web Design Foundation/Scanner/index.html
