@@ -1,12 +1,11 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>FreshTrack - Expiry Tracker</title>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FreshTrack - Expiry Tracker</title>
     <link rel="stylesheet" href="style.css">
 </head>
-
 <body>
 
 <div class="app">
@@ -19,126 +18,193 @@
                 <p>Your smart expiry tracker</p>
             </div>
         </div>
-        <div class="profile">My Pantry</div>
+        <button id="logout" hidden>Log Out</button>
     </header>
 
-    <section class="hero">
-        <div>
-            <h2>Waste less</h2>
-            <p>Keep track of expiry dates, by scanning the barcode.</p>
-        </div>
-        <button class="scan">Scan Barcode</button>
-    </section>
+    <section id="auth" class="panel auth">
 
-    <section class="stats">
+        <h2 id="authTitle">Log In</h2>
 
-        <div class="stat">
-            <div class="label">TOTAL PRODUCTS</div>
-            <div class="number">0</div>
-            <div class="note">Items tracked</div>
-        </div>
+        <form id="authForm">
 
-        <div class="stat">
-            <div class="label">EXPIRING SOON</div>
-            <div class="number orange">0</div>
-            <div class="note">Within 7 days</div>
-        </div>
+            <label>Email Address
+                <input id="email" type="email" required>
+            </label>
 
-        <div class="stat">
-            <div class="label">EXPIRED</div>
-            <div class="number red">0</div>
-            <div class="note">Needs attention</div>
-        </div>
+            <label>Password
+                <input id="password" type="password"
+                       minlength="8" required>
+            </label>
 
-        <div class="stat">
-            <div class="label">FRESH</div>
-            <div class="number green">0</div>
-            <div class="note">All looking good</div>
-        </div>
+            <button class="primary" id="authSubmit">
+                Log In
+            </button>
+
+        </form>
+
+        <button id="switchAuth">
+            Create an Account
+        </button>
+
+        <p id="authMessage"></p>
 
     </section>
 
-    <section class="content">
+    <div id="dashboard" hidden>
 
-        <div class="panel">
+        <section class="hero">
+            <div>
+                <h2>Waste less. Stay organised.</h2>
+                <p>Manage your products and important documents.</p>
+            </div>
+            <button id="heroScan">Scan Barcode</button>
+        </section>
 
-            <div class="panelhead">
+        <nav id="categories"></nav>
+
+        <section class="stats" id="stats"></section>
+
+        <section class="content">
+
+            <div class="panel">
+
                 <h3>Your Products</h3>
-                <small>0 items</small>
+
+                <nav id="tabs"></nav>
+
+                <input id="search"
+                       placeholder="Search your products...">
+
+                <select id="sort">
+                    <option value="asc">
+                        Expiry Date - Earliest First
+                    </option>
+                    <option value="desc">
+                        Expiry Date - Latest First
+                    </option>
+                </select>
+
+                <div id="products"></div>
+
             </div>
 
-            <input class="search" id="search" placeholder="Search your products...">
+            <div class="panel">
 
-            <div id="products"></div>
-
-        </div>
-
-        <div class="panel">
-
-            <div class="panelhead">
                 <h3>Add a Product</h3>
-                <small>Quick entry</small>
-            </div>
 
-            <div class="barcodebox">
+                <form id="productForm">
 
-                <div class="barcodeicon">▥</div>
-
-                <p>Scan Product Barcode</p>
-
-                <p>Scan the barcode to identify and add your product.</p>
-
-                <button class="secondary">Open Scanner</button>
-
-            </div>
-
-            <div class="form">
-
-                <label>
-                    Product Name
-                    <input class="field" id="name" type="text" placeholder="Enter product name">
-                </label>
-
-                <label>
-                    Barcode Number
-                    <input class="field" id="barcode" type="text" placeholder="Enter barcode number">
-                </label>
-
-                <div class="two">
-
-                    <label>
-                        Expiry Date
-                        <input class="field" id="expiry" type="date">
+                    <label>Category
+                        <select id="category">
+                            <option>Food</option>
+                            <option>Makeup</option>
+                            <option>Medicines</option>
+                            <option>Documents</option>
+                            <option>Other</option>
+                        </select>
                     </label>
 
-                    <label>
-                        Quantity
-                        <input class="field" id="quantity" type="number" value="1" min="1">
+                    <div class="barcodebox" id="barcodebox">
+
+                        <h3>Scan Product Barcode</h3>
+
+                        <button type="button" id="openScanner">
+                            Open Scanner
+                        </button>
+
+                        <button type="button" id="stopScanner" hidden>
+                            Close Scanner
+                        </button>
+
+                        <div id="reader" hidden></div>
+
+                        <label>Barcode (Optional)
+                            <input id="barcode" type="text"
+                                   inputmode="numeric">
+                        </label>
+
+                        <button type="button" id="lookup">
+                            Find Product
+                        </button>
+
+                        <p id="scanMessage"></p>
+
+                        <img id="productImage"
+                             alt="Product preview" hidden>
+
+                    </div>
+
+                    <label>Product Name
+                        <input id="name" type="text"
+                               placeholder="e.g. Milk or Passport"
+                               required>
                     </label>
 
-                </div>
+                    <div class="two">
 
-                <button class="primary" id="add">Add Product</button>
+                        <label>Expiry Date
+                            <input id="expiry" type="date" required>
+                        </label>
 
-                <button class="secondary" id="clear">Clear Form</button>
+                        <label>Quantity
+                            <input id="quantity" type="number"
+                                   min="1" value="1" required>
+                        </label>
+
+                    </div>
+
+                    <label>Remind Me Before Expiry (Days)
+                        <input id="reminder" type="number"
+                               min="0" max="3650" value="7" required>
+                    </label>
+
+                    <button class="primary" id="add">
+                        Add Product
+                    </button>
+
+                    <button type="reset" id="clear">
+                        Clear Form
+                    </button>
+
+                </form>
 
             </div>
 
-        </div>
+        </section>
 
-    </section>
+        <section class="panel extra">
+
+            <h3>🍳 Recipe Suggestions</h3>
+
+            <div id="recipes"></div>
+
+        </section>
+
+        <section class="panel extra">
+
+            <h3>🔔 Notifications</h3>
+
+            <button id="enableNotifications">
+                Enable Notifications
+            </button>
+
+            <p id="notificationMessage"></p>
+
+            <div id="alerts"></div>
+
+        </section>
+
+    </div>
 
     <footer>
-        FreshTrack - Simple Product Expiry Management
+        FreshTrack - Smart Expiry Management
+        <p>Product data provided by Open Food Facts</p>
     </footer>
 
 </div>
 
+<script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
 <script src="script.js"></script>
 
 </body>
 </html>
-
-
-
-/Users/bhavyamehra/Documents/Python projects/Web Design Foundation/Scanner/index.html

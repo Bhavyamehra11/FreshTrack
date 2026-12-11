@@ -1,0 +1,13 @@
+Mobile Friendly Version
+Sort by expiry date
+Delete if product is expired, move to expired section
+same for used products, move to used section
+Recipe suggestion for products close to expiry date
+Make it work for other products- Navigation bar for each prodcdutd ffor example add passport, maakeup 
+Notifications
+
+Unique Brand Name
+logo
+Sign up and log in
+
+Purchase Domain
