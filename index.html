@@ -225,6 +225,9 @@
   // Initialize Firebase
   const app = initializeApp(firebaseConfig);
   const auth=getAuth(app);
+  window.fbSignUp = (email, password) => createUserWithEmailAndPassword(auth, email, password);
+  window.fbLogIn  = (email, password) => signInWithEmailAndPassword(auth, email, password);
+  window.fbLogOut = () => signOut(auth);
   const analytics = getAnalytics(app);
 </script>
 <script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
