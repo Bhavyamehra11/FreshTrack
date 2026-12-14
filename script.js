@@ -440,46 +440,16 @@ $("authForm").onsubmit = async function(event) {
     let email = $("email").value.trim().toLowerCase();
     let password = $("password").value;
 
-    let users = read("ft.users", {});
+    // let users = read("ft.users", {});
 
     $("authSubmit").disabled = true;
 
     try {
 
-        if (signup) {
-
-            if (users[email]) {
-                throw new Error("Account already exists.");
-            }
-
-            let salt = crypto.randomUUID();
-
-            users[email] = {
-                salt: salt,
-                hash: await hashPassword(password, salt)
-            };
-
-            localStorage.setItem(
-                "ft.users",
-                JSON.stringify(users)
-            );
-
-        }
-        else {
-
-            if (!users[email]) {
-                throw new Error("Account does not exist.");
-            }
-
-            let enteredHash = await hashPassword(
-                password,
-                users[email].salt
-            );
-
-            if (enteredHash !== users[email].hash) {
-                throw new Error("Incorrect password.");
-            }
-
+        if (signup){
+            await window.fbSignUp(email,password);
+        }else{
+            await window.fbLogIn(email,password);
         }
 
         account = email;
@@ -521,7 +491,7 @@ $("logout").onclick = async function() {
     }
 
     if (scanning) return;
-
+    await window.fbLogOut();
     account = "";
     products = [];
 
